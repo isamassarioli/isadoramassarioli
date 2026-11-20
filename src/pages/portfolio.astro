@@ -29,7 +29,6 @@ const detalhes = projetos.map((p) => ({
   links={[
     { href: '/', rotulo: 'Início' },
     { href: '/#servicos', rotulo: 'Serviços', opcional: true },
-    { href: '/productdesign', rotulo: 'Product design', opcional: true },
   ]}
   cta={{ href: contato.whatsappOrcamento, rotulo: 'Pedir orçamento', externo: true }}
 />
@@ -128,7 +127,7 @@ const detalhes = projetos.map((p) => ({
 </section>
 </main>
 
-<Footer marca links={[{ href: '/', rotulo: 'Início' }, { href: '/bio', rotulo: 'Links' }, { href: '/productdesign', rotulo: 'Vagas e trabalho em produto' }]} />
+<Footer marca links={[{ href: '/', rotulo: 'Início' }, { href: '/bio', rotulo: 'Links' }]} />
 
 <script type="application/json" id="projetos-data" set:html={JSON.stringify(detalhes)} />
 <script is:inline define:vars={{ PAGE_SIZE, WA_BASE }}>

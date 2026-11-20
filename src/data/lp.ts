@@ -4,19 +4,19 @@ import { projetos } from './projetos';
 
 export const lp = {
   meta: {
-    titulo: 'Isadora Massarioli · Estratégia, branding e direção criativa',
+    titulo: 'Isadora Massarioli · Estratégia, branding e social media',
     descricao:
-      'Estratégia, branding e direção criativa para negócios que já são bons, mas que ninguém entende só olhando. Mais de 50 marcas atendidas desde 2020.',
+      'Transformo negócios de alto valor em marcas que o cliente certo deseja. Estratégia, branding e social media, com mais de 50 marcas atendidas desde 2020.',
   },
 
   hero: {
-    eyebrow: 'Estratégia · Branding · Direção criativa',
+    eyebrow: 'Estratégia · Branding · Social media',
     // A parte destacada ganha o sublinhado rosa que se desenha sozinho.
-    tituloAntes: 'Além do bonito, te entrego o que ',
-    tituloDestaque: 'realmente vende',
+    tituloAntes: 'Transformo negócios de alto valor em marcas que o cliente certo ',
+    tituloDestaque: 'deseja',
     tituloDepois: '.',
-    apoio: 'Sua marca já é boa. O problema é que ninguém entende isso só olhando. Eu cuido da estratégia, do branding e da direção criativa para o cliente certo entender, confiar e escolher você.',
-    objecao: 'Mesmo que você ainda não tenha logo, manual ou direção visual.',
+    apoio: 'Seu negócio entrega muito mais do que a marca mostra hoje. Eu cuido da estratégia, do branding e das redes sociais para a marca transmitir o mesmo padrão do que você entrega e atrair quem valoriza isso.',
+    objecao: 'Antes do visual, vem o diagnóstico.',
     cta: 'Pedir orçamento',
     cta2: 'Ver cases',
     selo: { numero: '50+', rotulo: 'marcas atendidas desde 2020' },
@@ -43,7 +43,7 @@ export const lp = {
     titulo: 'Estratégia não é o post bonito. É o que tá por trás dele.',
     texto: [
       'Antes de abrir o Illustrator, eu monto um diagnóstico da sua marca. É esse documento que decide o que a identidade, o perfil e o conteúdo vão dizer, e para quem.',
-      'Conteúdo bonito sem estratégia é só decoração.',
+      'A estética cria desejo. A estratégia garante que ele chegue em quem pode comprar.',
     ],
     nota: 'Modelo do documento. Os dados de cada cliente ficam só com ele.',
     blocos: [
@@ -106,14 +106,9 @@ export const lp = {
     eyebrow: 'O que ofereço',
     titulo: 'Serviços',
     itens: [
-      { titulo: 'Estratégia e direção criativa', ganho: 'Saber o que dizer antes de decidir como mostrar.', texto: 'Diagnóstico, público, posicionamento, tom de voz, pilares de conteúdo e calendário. É o que orienta todo o resto.', href: '#estrategia', destaque: true },
-      { titulo: 'Diagnóstico de perfil', ganho: 'Um perfil que explica por que te escolher.', texto: 'Análise e reestruturação da foto, da bio, dos destaques e do link do seu Instagram.', href: '#estrategia' },
-      { titulo: 'Identidade Visual', ganho: 'Uma marca que parece a mesma em qualquer lugar.', texto: 'Logo, tipografia, paleta e as regras de uso que garantem consistência em qualquer peça.', href: '/portfolio?cat=branding' },
-      { titulo: 'Manual de Marca', ganho: 'Ninguém inventa um logo torto depois.', texto: 'Guia completo de como aplicar a identidade em cada situação.', href: '/portfolio?cat=branding' },
-      { titulo: 'Social Media', ganho: 'Um perfil com cara de negócio sério.', texto: 'Posts, stories e carrosséis para Instagram, LinkedIn, TV e campanhas de tráfego pago.', href: '/portfolio?cat=social' },
-      { titulo: 'Branding Completo', ganho: 'Marca nova ou renovada, do zero ao dia a dia.', texto: 'Construção de marca do zero ou rebranding, da estratégia ao visual aplicado.', href: '/portfolio?cat=branding' },
-      { titulo: 'Mockups e Web', ganho: 'Ver a marca pronta antes de ela ir para o mundo.', texto: 'Aplicação realista da marca em produto, papelaria, ambiente e páginas web.', href: '/portfolio?cat=web' },
-      { titulo: 'UI/UX Design', ganho: 'Telas pensadas para quem vai usar.', texto: 'Sites, sistemas e aplicativos com pesquisa, arquitetura de informação e protótipo.', href: '/productdesign' },
+      { titulo: 'Social media com estratégia', ganho: 'Um perfil à altura do que você entrega.', texto: 'Gestão mensal com diagnóstico, calendário e carrosséis pensados para atrair quem valoriza o seu trabalho. Sem pacote fixo de posts: o plano segue o que a marca precisa.', href: '/portfolio?cat=social', destaque: true },
+      { titulo: 'Consultoria estratégica de marca', ganho: 'Saber o que dizer antes de decidir como mostrar.', texto: 'Diagnóstico, público, posicionamento, tom de voz, pilares de conteúdo e calendário, reunidos num guia que orienta todo o resto.', href: '#estrategia' },
+      { titulo: 'Identidade visual e branding', ganho: 'Uma marca que desperta desejo onde aparece.', texto: 'Logo, tipografia, paleta e manual de marca, do zero ou num rebranding, da estratégia ao visual aplicado.', href: '/portfolio?cat=branding' },
     ] as { titulo: string; ganho: string; texto: string; href: string; destaque?: boolean }[],
   },
 
@@ -125,11 +120,11 @@ export const lp = {
 
   sobre: {
     eyebrow: 'Sobre',
-    titulo: 'Bonito é o mínimo.',
+    titulo: 'Uma marca à altura do que você entrega.',
     textos: [
-      'Sou designer de marca e Product Designer desde 2020. Na minha agência, em Colatina-ES, trabalho com estratégia, branding e direção criativa para negócios: academias, clínicas, restaurantes, lojas e prestadores de serviço.',
-      'Todo projeto começa com perguntas antes de abrir o Illustrator: quem é o cliente do meu cliente, o que ele precisa ouvir pra confiar e onde essa marca vai aparecer no dia a dia.',
-      'Bonito vende uma vez. Entregar o que promete vende sempre.',
+      'Crio marcas desde 2020. Na minha agência, cuido da estratégia, do branding e das redes sociais de negócios de alto valor: moda, gastronomia, produtos artesanais, exportadores e empresas que entregam mais do que a marca mostra hoje.',
+      'Todo projeto começa com perguntas antes de abrir o Illustrator: quem é o cliente do meu cliente, o que ele precisa ver pra confiar e onde essa marca vai aparecer no dia a dia.',
+      'Uma marca bonita chama atenção. Uma marca coerente faz o cliente certo escolher você.',
     ],
     fotoAlt: 'Isadora Massarioli com lenço estampado e orquídea no cabelo, mãos no rosto, vista entre folhas verdes desfocadas na mata',
     cta: 'Pedir orçamento',
@@ -156,9 +151,8 @@ export const lp = {
         r: 'Nem sempre. Às vezes a marca é boa e o que falta é estratégia: saber o que dizer, para quem e onde. O diagnóstico mostra se o problema está no visual ou na mensagem.',
       },
       {
-        p: 'Você também faz sites e produtos digitais?',
-        r: 'Faço. Além de páginas web, trabalho como Product Designer em interfaces de sistemas e aplicativos. Esses trabalhos ficam em uma página própria.',
-        link: { href: '/productdesign', rotulo: 'Ver trabalhos de produto' },
+        p: 'Com que tipo de negócio você trabalha?',
+        r: 'Com negócios de alto valor que já entregam bem e precisam que a marca mostre isso: moda, gastronomia, produtos artesanais, exportadores e empresas de serviço. Marca pessoal e posts avulsos não são o meu foco.',
       },
     ] as { p: string; r: string; link?: { href: string; rotulo: string } }[],
   },

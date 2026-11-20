@@ -4,16 +4,16 @@ import { contato } from './site';
 export const bio = {
   meta: {
     titulo: 'Isadora Massarioli · Links',
-    descricao: 'Estratégia, branding e direção criativa. Cases, resultados, como eu trabalho e contato de Isadora Massarioli.',
+    descricao: 'Transformo negócios de alto valor em marcas que o cliente certo deseja. Cases, serviços e contato de Isadora Massarioli.',
   },
-  apresentacao: 'estratégia, branding e direção criativa',
+  apresentacao: 'estratégia, branding e social media',
   // Mesma frase da identidade no Figma. A parte destacada fica em itálico.
-  frase: { antes: 'além do bonito, te entrego o que ', destaque: 'realmente vende' },
+  frase: { antes: 'transformo negócios de alto valor em marcas que o cliente certo ', destaque: 'deseja' },
 
   servicos: [
-    { titulo: 'Estratégia para redes sociais', sub: 'Quero um plano de conteúdo para minha marca', href: '/#estrategia', destaque: true },
-    { titulo: 'Produto', sub: 'Design de interfaces e experiências digitais', href: '/productdesign' },
-    { titulo: 'Identidade visual', sub: 'Logo, cores e tipografia para sua marca', href: '/portfolio' },
+    { titulo: 'Social media com estratégia', sub: 'Quero um perfil à altura do que minha marca entrega', href: '/#servicos', destaque: true },
+    { titulo: 'Consultoria de marca', sub: 'Quero saber o que dizer e para quem', href: '/#estrategia' },
+    { titulo: 'Identidade visual e branding', sub: 'Logo, cores, tipografia e manual de marca', href: '/portfolio?cat=branding' },
   ],
 
   // Guia gratuito: preencha "href" com o link do guia. Com o link vazio, o card não aparece.
