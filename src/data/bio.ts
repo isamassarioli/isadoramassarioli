@@ -10,8 +10,15 @@ export const bio = {
   // Mesma frase da identidade no Figma. A parte destacada fica em itálico.
   frase: { antes: 'transformo negócios de alto valor em marcas que o cliente certo ', destaque: 'deseja' },
 
+  // Botão em destaque, primeiro da página. Usa um número de WhatsApp próprio, só para a análise.
+  analise: {
+    titulo: 'Peça sua análise de perfil gratuita',
+    sub: 'Me manda seu @ no WhatsApp',
+    href: 'https://wa.me/5527988531270?text=' + encodeURIComponent('Oi, Isadora! Vim pelo Instagram e quero a análise gratuita do meu perfil. Meu @ é '),
+  },
+
   servicos: [
-    { titulo: 'Social media com estratégia', sub: 'Quero um perfil à altura do que minha marca entrega', href: '/#servicos', destaque: true },
+    { titulo: 'Social media com estratégia', sub: 'Quero um perfil à altura do que minha marca entrega', href: '/#servicos' },
     { titulo: 'Consultoria de marca', sub: 'Quero saber o que dizer e para quem', href: '/#estrategia' },
     { titulo: 'Identidade visual e branding', sub: 'Logo, cores, tipografia e manual de marca', href: '/portfolio?cat=branding' },
   ],

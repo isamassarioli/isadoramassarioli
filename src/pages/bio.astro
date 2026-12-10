@@ -27,6 +27,14 @@ const novaAba = ' (abre em nova aba)';
   </header>
 
   <nav class="bio-links" aria-label="Links principais">
+    <a class="bio-link principal" href={bio.analise.href} target="_blank" rel="noopener noreferrer">
+      <span>
+        <span class="bio-link-titulo">{bio.analise.titulo}</span>
+        <span class="bio-link-sub">{bio.analise.sub}</span>
+      </span>
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="sr-only">{novaAba}</span>
+    </a>
+
     <h2 class="bio-secao"><Estrela />Seja meu cliente em…</h2>
     <ul class="bio-lista">
       {bio.servicos.map(servico => (
