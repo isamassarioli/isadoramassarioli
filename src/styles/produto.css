@@ -7,7 +7,7 @@
 
 /* Hero /produto */
 .p-hero{ padding:clamp(56px,10vw,120px) 0 clamp(56px,8vw,96px); border-bottom:1px solid var(--line); }
-.p-hero h1{ font-family:'Inria Serif',serif; font-style:italic; font-weight:400; font-size:clamp(52px,9vw,112px); line-height:1; margin:0 0 14px; letter-spacing:-.01em; }
+.p-hero h1{ font-family:'Inria Serif',serif; font-style:normal; font-weight:400; font-size:clamp(52px,9vw,112px); line-height:1; margin:0 0 14px; letter-spacing:-.01em; }
 .p-hero .p-cargo{ font-size:clamp(18px,2vw,22px); font-weight:600; color:var(--text); margin:0 0 22px; }
 .p-hero .lede-lg{ margin-bottom:22px; }
 .p-hero .disponivel{ display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); margin:0 0 34px; }
@@ -43,14 +43,14 @@
 
 /* Contato */
 .p-contato{ background:var(--bg-soft); }
-.p-contato h2{ font-family:'Inria Serif',serif; font-style:italic; font-weight:400; font-size:clamp(42px,7vw,84px); line-height:1.05; margin:0 0 24px; }
+.p-contato h2{ font-family:'Inria Serif',serif; font-style:normal; font-weight:400; font-size:clamp(42px,7vw,84px); line-height:1.05; margin:0 0 24px; }
 .contato-principal{ display:grid; gap:4px; margin:36px 0; }
 .contato-principal a{
   display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
   padding:22px 0; border-top:1px solid var(--line-strong); font-size:clamp(20px,2.6vw,30px); font-family:'Inria Serif',serif; font-weight:400;
 }
 .contato-principal a:last-child{ border-bottom:1px solid var(--line-strong); }
-.contato-principal a small{ font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.contato-principal a small{ font-family:'Hanken Grotesk',sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; }
 .contato-principal a:hover .valor{ color:var(--pink-text); }
 .contato-sec{ margin-top:30px; font-size:15px; color:var(--muted); line-height:1.7; }
 .contato-sec a{ color:var(--text); border-bottom:1px solid var(--line-strong); }

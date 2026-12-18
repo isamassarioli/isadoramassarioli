@@ -9,14 +9,14 @@
 
 .tema-marca{
   --creme:#fffff0; --rosa:#ef2d56; --ameixa:#330c2f; --ciano:#12b0dd; --amarelo:#fffd66;
-  --bg:#fffff0; --bg-soft:#fdf1ee; --bg-card:#ffffff;
+  --bg:#fffff0; --bg-soft:#f4f1e6; --bg-card:#ffffff;
   --text:#330c2f; --muted:#6b4a66;
   --pink:#ef2d56; --pink-text:#c8143f; --pink-btn:#d01848; --pink-soft:#ef2d5626;
   --purple-soft:#330c2f0a; --line:#330c2f1f; --line-strong:#330c2f47;
   --focus:#c8143f; --nav-bg:#fffff0;
 }
 .tema-marca ::selection{ background:var(--amarelo); color:var(--ameixa); }
-.tema-marca .btn-primary{ box-shadow:0 10px 26px -12px var(--rosa); }
+.tema-marca .btn-primary{ box-shadow:0 10px 22px -14px rgba(51,12,47,.45); }
 .tema-marca mark{ background:var(--amarelo); color:var(--ameixa); padding:0 .18em; border-radius:3px; }
 
 .lp-sec{ position:relative; padding:clamp(72px,9vw,120px) var(--gutter); overflow:hidden; }
@@ -31,11 +31,11 @@
 }
 .lp-dark mark{ background:var(--amarelo); color:var(--ameixa); }
 
-.lp-h1, .lp-h2{ font-family:'Inter',sans-serif; font-weight:700; margin:0; letter-spacing:-.015em; }
+.lp-h1, .lp-h2{ font-family:'Hanken Grotesk',sans-serif; font-weight:700; margin:0; letter-spacing:-.015em; }
 .lp-h1{ font-size:clamp(36px,4.8vw,64px); line-height:1.06; }
 .lp-h2{ font-size:clamp(30px,4.2vw,52px); line-height:1.1; max-width:20ch; }
 .lp-h2.lp-wide{ max-width:26ch; }
-.lp-h1 em, .lp-h2 em{ font-family:'Inria Serif',serif; font-style:italic; font-weight:400; }
+.lp-h1 em, .lp-h2 em{ font-family:'Inria Serif',serif; font-style:normal; font-weight:400; }
 .lp-lead{ color:var(--muted); font-size:clamp(16px,1.5vw,18px); line-height:1.7; max-width:60ch; margin:18px 0 0; }
 .lp-head{ margin-bottom:clamp(32px,5vw,56px); }
 .lp-center{ text-align:center; }
@@ -95,17 +95,14 @@
   position:absolute; z-index:2; right:clamp(16px,6vw,96px); bottom:28px; background:var(--creme); color:var(--ameixa);
   border-radius:16px; padding:12px 18px; transform:rotate(-3deg); box-shadow:0 18px 40px -18px #000;
 }
-.lp-selo strong{ display:block; font-family:'Inter',sans-serif; font-weight:800; font-size:30px; line-height:1; color:#c8143f; }
+.lp-selo strong{ display:block; font-family:'Hanken Grotesk',sans-serif; font-weight:800; font-size:30px; line-height:1; color:#c8143f; }
 .lp-selo span{ font-size:12.5px; color:var(--ameixa); }
 
 /* ---------- 2. DOR: letreiro ---------- */
 .lp-dor .lp-h2{ max-width:22ch; }
 .letreiro{ position:relative; margin:clamp(28px,4vw,44px) calc(var(--gutter) * -1) 0; display:grid; gap:14px; }
 .letreiro-linha{ display:flex; overflow:hidden; gap:14px; mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.letreiro-trilho{ display:flex; gap:14px; list-style:none; margin:0; padding:0; flex:none; animation:correr 60s linear infinite; }
-.letreiro-linha.reverso .letreiro-trilho{ animation-direction:reverse; animation-duration:70s; }
-.letreiro:hover .letreiro-trilho, .letreiro.pausado .letreiro-trilho{ animation-play-state:paused; }
-@keyframes correr{ to{ transform:translateX(calc(-100% - 14px)); } }
+.letreiro-trilho{ display:flex; gap:14px; list-style:none; margin:0; padding:0; flex:none; }
 .lp-q{
   display:flex; align-items:center; gap:12px; white-space:nowrap; background:var(--bg-card); border:1px solid var(--line-strong);
   border-radius:100px; padding:16px 26px; font-family:'Inria Serif',serif; font-style:italic; font-size:clamp(18px,2vw,22px);
@@ -114,7 +111,7 @@
 .letreiro-linha.reverso .lp-q{ background:var(--ameixa); color:var(--creme); border-color:var(--ameixa); }
 .letreiro-linha.reverso .lp-q .estrela{ color:var(--amarelo); }
 .letreiro-pausa{
-  position:absolute; right:var(--gutter); top:-46px; font:500 12.5px 'Inter',sans-serif; color:var(--muted);
+  position:absolute; right:var(--gutter); top:-46px; font:500 12.5px 'Hanken Grotesk',sans-serif; color:var(--muted);
   background:none; border:1px solid var(--line-strong); border-radius:100px; padding:6px 14px; cursor:pointer;
 }
 .letreiro-pausa:hover{ color:var(--text); border-color:var(--rosa); }
@@ -152,13 +149,11 @@
 .lp-resultado em{ display:block; margin-top:6px; font-size:13px; font-style:normal; color:var(--muted); }
 .lp-carrossel { min-width: 0; }
 .lp-marcas-janela { overflow: hidden; }
-.lp-marcas-trilho { display: flex; width: max-content; animation: lp-deslizar-marcas 55s linear infinite; }
+.lp-marcas-trilho { display: flex; }
 .lp-marcas { list-style: none; margin: 0; padding: 0 10px 0 0; display: flex; gap: 10px; flex: none; }
 .lp-marca { white-space: nowrap; }
 .lp-marcas-pausa { display: inline-flex; align-items: center; gap: .5em; margin-top: 12px; min-height: 32px; font-size: .85rem; cursor: pointer; }
 .lp-marcas-pausa input { width: 18px; height: 18px; accent-color: var(--rosa, currentColor); }
-.lp-carrossel:has(input:checked) .lp-marcas-trilho { animation-play-state: paused; }
-@keyframes lp-deslizar-marcas { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .lp-marcas-trilho { width: auto; animation: none; }
   .lp-marcas { flex-wrap: wrap; flex: 1; }
@@ -279,7 +274,7 @@ a.lp-svc:hover{ transform:translateY(-4px); border-color:var(--ameixa); box-shad
 
 /* ---------- 11. FECHAMENTO ---------- */
 .lp-final{ text-align:center; }
-.lp-final .lp-h2{ margin:0 auto; max-width:16ch; font-family:'Inria Serif',serif; font-size:clamp(42px,7vw,88px); font-weight:400; font-style:italic; }
+.lp-final .lp-h2{ margin:0 auto; max-width:16ch; font-family:'Inria Serif',serif; font-size:clamp(42px,7vw,88px); font-weight:400; font-style:normal; }
 .lp-final p{ max-width:46ch; margin:22px auto 34px; color:var(--muted); font-size:17px; line-height:1.7; }
 .lp-final .lp-email{ margin-top:26px; font-size:15px; }
 .lp-final .lp-email a{ color:var(--text); border-bottom:1px solid var(--line-strong); padding-bottom:2px; }
@@ -371,9 +366,9 @@ a.lp-svc:hover{ transform:translateY(-4px); border-color:var(--ameixa); box-shad
   .rastro-estrela{ display:none; }
 }
 
-/* Portfólio no tema da marca: títulos em Inter, como na identidade */
+/* Portfólio no tema da marca: títulos em Hanken Grotesk, como na identidade */
 .tema-marca .detail-title, .tema-marca .section-head h1, .tema-marca .section-head h2,
-.tema-marca .card-title{ font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-.015em; }
+.tema-marca .card-title{ font-family:'Hanken Grotesk',sans-serif; font-weight:800; letter-spacing:-.015em; }
 .tema-marca .card-title{ font-size:19px; }
 /* Título que recebe foco só para leitores de tela quando o detalhe abre: sem anel visual */
 [tabindex="-1"]:focus{ outline:none; }
@@ -383,3 +378,15 @@ a.lp-svc:hover{ transform:translateY(-4px); border-color:var(--ameixa); box-shad
 @media (max-width:1020px){ .tema-marca .nav-links li:nth-child(4){ display:none; } }
 @media (max-width:960px){ .lp-servicos .svc-destaque{ grid-row:auto; } }
 @media (max-width:420px){ .tema-marca .nav-logo{ height:24px; width:auto; } .tema-marca .site-nav .btn{ padding:10px 14px; font-size:13px; } }
+
+/* ---------- SEM LETREIRO EM MOVIMENTO ----------
+   As perguntas e as marcas ficam paradas, como lista que quebra linha:
+   a pessoa lê no ritmo dela e vê tudo de uma vez. */
+.letreiro{ max-width:1120px; margin-left:auto; margin-right:auto; }
+.letreiro-linha{ mask-image:none; overflow:visible; }
+.letreiro-trilho{ animation:none; flex-wrap:wrap; flex:1; padding:0; }
+.letreiro-trilho[aria-hidden="true"], .letreiro-pausa{ display:none; }
+.lp-q{ white-space:normal; }
+.lp-marcas-trilho{ width:auto; animation:none; }
+.lp-marcas{ flex-wrap:wrap; flex:1; }
+.lp-marcas[aria-hidden], .lp-marcas-pausa{ display:none; }
