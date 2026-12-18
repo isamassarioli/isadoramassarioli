@@ -8,7 +8,7 @@ export const produto = {
       descricao: 'Product Designer (UX/UI) com formação em Sistemas de Informação e Publicidade. Pesquisa com usuários, arquitetura de informação, protótipos no Figma e Design Systems.',
     },
     hero: {
-      kicker: 'Product Designer | UX/UI',
+      kicker: 'Product Designer · UX/UI',
       lede: 'Desenho produtos digitais a partir de pesquisa com usuários. Organizo a arquitetura de informação, construo protótipos de alta fidelidade no Figma e trabalho com Design Systems para manter as telas consistentes.',
       disponivel: 'Disponível para vagas remotas ou híbridas',
       verCases: 'Ver cases',
@@ -59,7 +59,7 @@ export const produto = {
       descricao: 'Product Designer (UX/UI) with a background in Information Systems and Advertising. User research, information architecture, Figma prototypes and Design Systems.',
     },
     hero: {
-      kicker: 'Product Designer | UX/UI',
+      kicker: 'Product Designer · UX/UI',
       lede: 'I design digital products grounded in user research. I shape the information architecture, build high-fidelity prototypes in Figma and work with Design Systems to keep screens consistent.',
       disponivel: 'Open to remote or hybrid roles',
       verCases: 'See case studies',

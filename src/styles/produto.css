@@ -2,16 +2,13 @@
 .wrap{ width:100%; max-width:1200px; margin:0 auto; padding:0 var(--gutter); }
 .wrap-narrow{ max-width:880px; }
 
-.kicker{
-  display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase;
-  color:var(--pink-text); font-weight:600; margin:0 0 18px;
-}
 .lede-lg{ font-size:clamp(18px,2vw,21px); line-height:1.6; color:var(--muted); max-width:660px; margin:0; }
 .btn-row{ display:flex; gap:12px; flex-wrap:wrap; }
 
 /* Hero /produto */
 .p-hero{ padding:clamp(56px,10vw,120px) 0 clamp(56px,8vw,96px); border-bottom:1px solid var(--line); }
-.p-hero h1{ font-family:'Inria Serif',serif; font-style:italic; font-weight:400; font-size:clamp(52px,9vw,112px); line-height:1; margin:0 0 28px; letter-spacing:-.01em; }
+.p-hero h1{ font-family:'Inria Serif',serif; font-style:italic; font-weight:400; font-size:clamp(52px,9vw,112px); line-height:1; margin:0 0 14px; letter-spacing:-.01em; }
+.p-hero .p-cargo{ font-size:clamp(18px,2vw,22px); font-weight:600; color:var(--text); margin:0 0 22px; }
 .p-hero .lede-lg{ margin-bottom:22px; }
 .p-hero .disponivel{ display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); margin:0 0 34px; }
 .p-hero .disponivel::before{ content:''; width:8px; height:8px; border-radius:50%; background:#1f8a4c; box-shadow:0 0 0 4px #1f8a4c22; }
@@ -29,7 +26,6 @@
 .case-card-img{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--bg-soft); aspect-ratio:16/10; }
 .case-card-img img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; transition:transform .6s ease; }
 .case-card:hover .case-card-img img{ transform:scale(1.03); }
-.case-num{ font-family:'Inria Serif',serif; font-size:15px; color:var(--pink-text); font-weight:700; margin:0 0 10px; display:block; }
 .case-card h3{ font-family:'Inria Serif',serif; font-weight:700; font-size:clamp(26px,3vw,36px); line-height:1.15; margin:0 0 14px; }
 .case-card p{ color:var(--muted); font-size:16.5px; line-height:1.65; margin:0 0 18px; }
 .case-card .card-tags{ margin-bottom:22px; }
@@ -77,7 +73,6 @@
 
 .case-sec{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.2fr); gap:clamp(20px,5vw,72px); padding:clamp(40px,6vw,64px) 0; border-top:1px solid var(--line); }
 .sec-label{ align-self:start; position:sticky; top:96px; }
-.sec-num{ display:block; font-family:'Inria Serif',serif; color:var(--pink-text); font-size:15px; font-weight:700; margin-bottom:6px; }
 .sec-label h2{ font-family:'Inria Serif',serif; font-weight:700; font-size:clamp(24px,2.6vw,32px); line-height:1.15; margin:0; }
 .sec-content{ max-width:680px; }
 .sec-content p{ font-size:18px; line-height:1.75; margin:0 0 18px; }
@@ -85,7 +80,7 @@
 .sec-content ul.lista{ margin:0; padding:0; list-style:none; }
 .sec-content ul.lista li{ position:relative; padding:0 0 16px 28px; font-size:18px; line-height:1.65; }
 .sec-content ul.lista li::before{ content:''; position:absolute; left:0; top:.72em; width:14px; height:2px; background:var(--pink); }
-.pesquisa{ margin-top:32px; padding:28px clamp(20px,3vw,32px); background:var(--bg-card); border:1px solid var(--line); border-left:4px solid var(--pink); border-radius:12px; }
+.pesquisa{ margin-top:32px; padding:28px clamp(20px,3vw,32px); background:var(--bg-card); border:1px solid var(--line-strong, var(--line)); border-radius:12px; }
 .pesquisa h3{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--pink-text); margin:0 0 14px; font-weight:600; }
 .pesquisa p{ font-size:17px; }
 

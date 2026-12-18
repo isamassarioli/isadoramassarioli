@@ -30,7 +30,7 @@ const detalhes = projetos.map((p) => ({
     { href: '/', rotulo: 'Início' },
     { href: '/#servicos', rotulo: 'Serviços', opcional: true },
   ]}
-  cta={{ href: contato.whatsappOrcamento, rotulo: 'Pedir orçamento', externo: true }}
+  cta={{ href: '/#briefing', rotulo: 'Pedir orçamento', externo: false }}
 />
 
 <main id="conteudo" tabindex="-1">
@@ -39,7 +39,6 @@ const detalhes = projetos.map((p) => ({
   <section class="portfolio pf-intro" id="projetos" aria-labelledby="projetos-titulo" data-reveal>
     <div class="section-head">
       <div>
-        <span class="eyebrow">Portfólio</span>
         <h1 class="serif" id="projetos-titulo">Projetos</h1>
         <p>Estratégia, branding, identidade visual, social media e páginas web. Clique em um projeto para ver o que o cliente pediu, o que eu fiz e as peças.</p>
       </div>
@@ -62,10 +61,10 @@ const detalhes = projetos.map((p) => ({
           const capa = p.capa ?? p.imagens![0];
           const corpo = (
             <>
-              <span class="card-img"><img src={capa.src} alt={capa.alt} loading="lazy"></span>
+              <span class="card-img"><img src={capa.src} alt={capa.alt} loading="lazy" style={capa.enquadramento ? `object-position:${capa.enquadramento}` : undefined}></span>
               <span class="card-body">
-                <span class="card-cat">{rotuloCategoria[p.cats[0]]}</span>
                 <span class="card-title">{p.nome}</span>
+                <span class="card-cat">{rotuloCategoria[p.cats[0]]}</span>
                 <span class="card-desc">{p.desc}</span>
                 <span class="card-tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</span>
                 <span class="card-open" aria-hidden="true">{p.href ? 'Ver case →' : 'Ver projeto →'}</span>
@@ -90,7 +89,10 @@ const detalhes = projetos.map((p) => ({
     <div class="pf-cta">
       <h2 id="pf-cta-titulo">Quer um resultado assim para o seu negócio?</h2>
       <p>Me conta o que sua marca precisa hoje. Com essas informações, preparo uma proposta para o seu projeto.</p>
-      <a class="btn btn-primary btn-lg" href={contato.whatsappOrcamento} target="_blank" rel="noopener noreferrer">Pedir orçamento pelo WhatsApp</a>
+      <div class="pf-cta-acoes">
+        <a class="btn btn-primary btn-lg" href="/#briefing">Pedir orçamento</a>
+        <a class="btn btn-ghost btn-lg" href={contato.whatsappOrcamento} target="_blank" rel="noopener noreferrer">Prefiro o WhatsApp</a>
+      </div>
     </div>
   </section>
 </div>
@@ -99,8 +101,8 @@ const detalhes = projetos.map((p) => ({
 <section class="detail hidden" id="detail-view" aria-labelledby="detail-title">
   <button type="button" class="back-link" id="back-btn">← Todos os projetos</button>
 
-  <span class="detail-cat" id="detail-cat"></span>
   <h2 class="detail-title" id="detail-title" tabindex="-1"></h2>
+  <span class="detail-cat" id="detail-cat"></span>
   <div class="detail-meta" id="detail-tags"></div>
   <p class="detail-desc" id="detail-desc"></p>
   <a class="btn btn-ghost detail-link hidden" id="detail-link" target="_blank" rel="noopener noreferrer">Visitar site ↗</a>
@@ -122,7 +124,10 @@ const detalhes = projetos.map((p) => ({
 
   <div class="detail-cta">
     <h3>Quer um resultado assim para o seu negócio?</h3>
-    <a class="btn btn-primary btn-lg" id="detail-wa" href={contato.whatsappOrcamento} target="_blank" rel="noopener noreferrer">Pedir orçamento pelo WhatsApp</a>
+    <div class="pf-cta-acoes">
+      <a class="btn btn-primary btn-lg" href="/#briefing">Pedir orçamento</a>
+      <a class="btn btn-ghost btn-lg" id="detail-wa" href={contato.whatsappOrcamento} target="_blank" rel="noopener noreferrer">Prefiro o WhatsApp</a>
+    </div>
   </div>
 </section>
 </main>

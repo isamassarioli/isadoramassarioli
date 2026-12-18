@@ -23,6 +23,7 @@ const caso: Case = {
     ],
     capa: {
       src: img('capa.webp'),
+      enquadramento: "left top",
       alt: 'Topo da página de vendas do Vello CRM em azul-marinho, com o título "A operação de uma revenda de 200 veículos exige um sistema de 200 veículos" e os botões Agendar demonstração e Ver como funciona',
     },
     contexto: [
@@ -88,6 +89,7 @@ const caso: Case = {
     ],
     capa: {
       src: img('capa.webp'),
+      enquadramento: "left top",
       alt: 'Top of the Vello CRM sales page in navy blue, with the headline "A 200-vehicle dealership needs a 200-vehicle system" and the buttons Book a demo and See how it works',
     },
     contexto: [

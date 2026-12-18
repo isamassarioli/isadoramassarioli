@@ -10,7 +10,6 @@ export const lp = {
   },
 
   hero: {
-    eyebrow: 'Estratégia · Branding · Social media',
     // A parte destacada ganha o sublinhado rosa que se desenha sozinho.
     tituloAntes: 'Transformo negócios de alto valor em marcas que o cliente certo ',
     tituloDestaque: 'deseja',
@@ -39,7 +38,6 @@ export const lp = {
   },
 
   estrategia: {
-    eyebrow: 'Antes do visual, a estratégia',
     titulo: 'Estratégia não é o post bonito. É o que tá por trás dele.',
     texto: [
       'Antes de abrir o Illustrator, eu monto um diagnóstico da sua marca. É esse documento que decide o que a identidade, o perfil e o conteúdo vão dizer, e para quem.',
@@ -58,28 +56,22 @@ export const lp = {
 
   prova: {
     titulo: 'Marcas que já passaram por aqui',
-    numeros: [
-      { numero: '50+', rotulo: 'marcas atendidas' },
-      { numero: '2020', rotulo: 'criando marcas desde' },
-      { numero: '4', rotulo: 'etapas no método da agência' },
-    ],
     // Nomes tirados dos projetos do portfólio, sem repetir.
     marcas: Array.from(new Set(projetos.filter((p) => !p.cats.includes('produto')).map((p) => p.nome))),
     // Só resultados reais, informados pelos clientes.
     resultados: [
       { numero: '+50%', rotulo: 'em leads', cliente: 'SOS Energia Solar' },
       { numero: '+200', rotulo: 'seguidores no primeiro mês', cliente: 'Yamoh Moda Praia' },
-      { numero: '+10', rotulo: 'lançamentos planejados', cliente: 'Massarioli Studio' },
     ] as { numero: string; rotulo: string; cliente: string }[],
   },
 
   cases: {
-    eyebrow: 'Cases',
     titulo: 'O que o cliente pediu, o que eu fiz e o resultado',
     // Troque os nomes para mudar os destaques. A categoria escolhe entre projetos com o mesmo nome.
     // Só entram projetos com o campo "caso" preenchido em src/data/projetos.ts.
     destaques: [
-      { nome: 'Madre Pizzas', cat: 'branding' },
+      { nome: 'Well Cargo', cat: 'social' },
+      { nome: 'Vitória Merlo', cat: 'branding' },
       { nome: 'Yamoh Moda Praia', cat: 'social' },
       { nome: 'SOS Energia Solar', cat: 'social' },
     ] as { nome: string; cat: 'produto' | 'branding' | 'social' | 'web' }[],
@@ -89,7 +81,6 @@ export const lp = {
   },
 
   metodo: {
-    eyebrow: 'Como funciona',
     titulo: 'Como o projeto acontece',
     texto: 'Todo projeto começa com perguntas, antes de eu abrir o Illustrator. Em cada etapa você sabe o que vai receber.',
     rotuloEntrega: 'Você recebe',
@@ -99,14 +90,13 @@ export const lp = {
       { titulo: 'Identidade', texto: 'Logo, tipografia, paleta e as regras de uso, reunidas no manual de marca.', entrega: 'Identidade visual e manual de marca' },
       { titulo: 'Conteúdo e aplicação', texto: 'A marca nos lugares onde ela aparece: Instagram, embalagem, papelaria e site.', entrega: 'Pilares de conteúdo, calendário e peças' },
     ],
-    cta: 'Preencher briefing',
+    cta: 'Pedir orçamento',
   },
 
   servicos: {
-    eyebrow: 'O que ofereço',
     titulo: 'Serviços',
     itens: [
-      { titulo: 'Social media com estratégia', ganho: 'Um perfil à altura do que você entrega.', texto: 'Gestão mensal com diagnóstico, calendário e carrosséis pensados para atrair quem valoriza o seu trabalho. Sem pacote fixo de posts: o plano segue o que a marca precisa.', href: '/portfolio?cat=social', destaque: true },
+      { titulo: 'Social media com estratégia', ganho: 'Um perfil que convence antes da primeira conversa.', texto: 'Gestão mensal com diagnóstico, calendário e carrosséis pensados para atrair quem valoriza o seu trabalho. Sem pacote fixo de posts: o plano segue o que a marca precisa.', href: '/portfolio?cat=social', destaque: true },
       { titulo: 'Consultoria estratégica de marca', ganho: 'Saber o que dizer antes de decidir como mostrar.', texto: 'Diagnóstico, público, posicionamento, tom de voz, pilares de conteúdo e calendário, reunidos num guia que orienta todo o resto.', href: '#estrategia' },
       { titulo: 'Identidade visual e branding', ganho: 'Uma marca que desperta desejo onde aparece.', texto: 'Logo, tipografia, paleta e manual de marca, do zero ou num rebranding, da estratégia ao visual aplicado.', href: '/portfolio?cat=branding' },
     ] as { titulo: string; ganho: string; texto: string; href: string; destaque?: boolean }[],
@@ -119,7 +109,6 @@ export const lp = {
   },
 
   sobre: {
-    eyebrow: 'Sobre',
     titulo: 'Uma marca à altura do que você entrega.',
     textos: [
       'Crio marcas desde 2020. Na minha agência, cuido da estratégia, do branding e das redes sociais de negócios de alto valor: moda, gastronomia, produtos artesanais, exportadores e empresas que entregam mais do que a marca mostra hoje.',
@@ -131,7 +120,6 @@ export const lp = {
   },
 
   faq: {
-    eyebrow: 'Dúvidas',
     titulo: 'Perguntas frequentes',
     itens: [
       {
@@ -158,7 +146,6 @@ export const lp = {
   },
 
   final: {
-    eyebrow: 'Vamos conversar',
     titulo: 'Vamos trabalhar juntos?',
     texto: 'Me conta o que sua marca precisa hoje. Preencha o briefing para eu entender seu projeto e preparar uma proposta.',
     cta: 'Pedir orçamento',

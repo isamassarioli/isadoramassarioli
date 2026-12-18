@@ -36,8 +36,8 @@ const alternativas = [
 <main id="conteudo" tabindex="-1">
   <section class="p-hero" aria-labelledby="p-titulo">
     <div class="wrap">
-      <span class="kicker">{c.hero.kicker}</span>
       <h1 id="p-titulo">Isadora Massarioli</h1>
+      <p class="p-cargo">{c.hero.kicker}</p>
       <p class="lede-lg">{c.hero.lede}</p>
       <p class="disponivel">{c.hero.disponivel}</p>
       <div class="btn-row">
@@ -59,9 +59,8 @@ const alternativas = [
           return (
             <li>
               <a class="case-card" href={r.caso(caso.slug)}>
-                <span class="case-card-img"><img src={cc.capa.src} alt={cc.capa.alt} loading={i === 0 ? 'eager' : 'lazy'} width="1440" height="1000"></span>
+                <span class="case-card-img"><img src={cc.capa.src} alt={cc.capa.alt} style={cc.capa.enquadramento ? `object-position:${cc.capa.enquadramento}` : undefined} loading={i === 0 ? 'eager' : 'lazy'} width="1440" height="1000"></span>
                 <span>
-                  <span class="case-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{cc.titulo}</h3>
                   <p>{cc.resumo}</p>
                   <span class="card-tags">{caso.tags.map((tag) => <span class="tag">{tag}</span>)}</span>

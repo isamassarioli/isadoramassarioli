@@ -4,7 +4,8 @@
 
 export type Categoria = 'produto' | 'branding' | 'social' | 'web';
 
-export interface Imagem { src: string; alt: string; }
+// enquadramento: posição da imagem no card (CSS object-position), quando o centro corta o que importa.
+export interface Imagem { src: string; alt: string; enquadramento?: string; }
 
 // Case em 3 atos, no formato das postagens: o que o cliente pediu, o que eu fiz e o resultado.
 // "curto" aparece no card da página inicial; o restante, no detalhe em /portfolio.
@@ -66,7 +67,7 @@ export const projetos: Projeto[] = [
     cats: ['produto', 'branding'],
     tags: ['Branding B2B', 'Página de vendas', 'UI'],
     desc: 'Identidade visual e página de vendas para um sistema de gestão com IA voltado a revendas de carros e motos.',
-    capa: { src: '/images/cases/vello-crm/capa.webp', alt: 'Topo da página de vendas do Vello CRM em azul-marinho, com o título sobre revendas de 200 veículos e os botões de demonstração' },
+    capa: { src: '/images/cases/vello-crm/capa.webp', enquadramento: 'left top', alt: 'Topo da página de vendas do Vello CRM em azul-marinho, com o título sobre revendas de 200 veículos e os botões de demonstração' },
     href: '/productdesign/vello-crm',
   },
   {
@@ -112,6 +113,90 @@ export const projetos: Projeto[] = [
       { src: "/images/cases-marca/yamoh/mitos-09.webp", alt: "Slide final convidando a mandar mensagem no direct para escolher o modelo certo para o corpo" },
       { src: "/images/cases-marca/yamoh/politica-trocas.webp", alt: "Dez stories da política de trocas e devoluções da Yamoh, com prazos, como funciona a troca e direito de arrependimento" },
       { src: "/images/cases-marca/yamoh/cardume.webp", alt: "Peça da campanha Cardume com o convite Vem fazer parte do nosso cardume para o desfile Colatina Tá na Moda" },
+    ],
+  },
+  {
+    nome: "Well Cargo",
+    cats: ["social"],
+    tags: ["Estratégia", "Social Media", "LinkedIn", "Reels"],
+    desc: "Instagram e LinkedIn de um agente de cargas internacionais, falando com empresas que já importam e exportam.",
+    capa: { src: "/images/cases-marca/well-cargo/capa.webp", alt: "Três posts da Well Cargo lado a lado em verde: o que faz um agente de cargas, a carga que trava na Ásia e o erro no conhecimento de embarque" },
+    caso: {
+      curto: {
+        pediu: "Explicar o trabalho de um agente de cargas para quem já importa e exporta, no Instagram e no LinkedIn.",
+        fiz: "Diagnóstico, estratégia, linhas editoriais, um sistema de posts no Figma, calendário e roteiros de Reels.",
+        resultado: "Projeto em andamento desde novembro de 2026, com calendário mensal e o mesmo padrão visual nas duas redes.",
+      },
+      pediu: [
+        "Mostrar o que a Well Cargo faz: agenciamento de frete marítimo, principalmente de importação, e de frete aéreo.",
+        "Falar com empresas que já importam ou exportam, deixando claro o que a Well não é: armador, companhia aérea, trading ou despachante aduaneiro.",
+      ],
+      fiz: [
+        "Fiz o diagnóstico dos perfis e a estratégia para o Instagram e o LinkedIn.",
+        "Organizei o conteúdo em linhas editoriais: alertas da semana, custo logístico, erros que custam caro (BL, HBL, MBL, AWB), por que a Well e a equipe.",
+        "Criei no Figma um sistema de posts com as cores e fontes da marca, para carrosséis, posts e stories manterem o mesmo padrão.",
+        "Escrevo os roteiros dos Reels e faço a edição. A gravação é contratada pela Well.",
+      ],
+      resultado: [
+        "Calendário mensal planejado para as duas redes, com Reels, carrosséis, posts e stories.",
+        "Um sistema de posts no Figma que mantém o mesmo padrão em cada peça.",
+        "Projeto em andamento desde novembro de 2026.",
+      ],
+    },
+    imagens: [
+      { src: "/images/cases-marca/well-cargo/capa.webp", alt: "Três posts da Well Cargo lado a lado em verde: o que faz um agente de cargas, a carga que trava na Ásia e o erro no conhecimento de embarque" },
+      { src: "/images/cases-marca/well-cargo/agente-01.webp", alt: "Capa do carrossel com estrada, trilho e navio vistos de cima e a frase não precisamos ter navios ou aviões para conectar sua carga ao mundo" },
+      { src: "/images/cases-marca/well-cargo/agente-02.webp", alt: "Slide 01 do carrossel explicando o que é um agente de cargas internacionais" },
+      { src: "/images/cases-marca/well-cargo/agente-03.webp", alt: "Slide com a tabela de com quem a Well negocia: armadores, companhias aéreas, transportadoras e parceiros" },
+      { src: "/images/cases-marca/well-cargo/agente-04.webp", alt: "Slide 02 do carrossel sobre o que a Well não faz: importação, trading e despacho aduaneiro" },
+      { src: "/images/cases-marca/well-cargo/agente-05.webp", alt: "Slide final com contêineres e a pergunta seu agente de cargas acompanha a operação do início ao fim" },
+      { src: "/images/cases-marca/well-cargo/wca.webp", alt: "Post do LinkedIn com contêineres coloridos e o título quando a carga trava na Ásia, quem resolve é quem está lá" },
+      { src: "/images/cases-marca/well-cargo/bl-01.webp", alt: "Capa do carrossel um erro no conhecimento de embarque pode gerar grandes prejuízos, da linha erros que custam caro" },
+      { src: "/images/cases-marca/well-cargo/bl-03.webp", alt: "Slide com as divergências mais comuns no BL: peso, volumes, consignatário e instruções" },
+      { src: "/images/cases-marca/well-cargo/bl-05.webp", alt: "Slide final perguntando se a equipe confere os drafts antes da emissão final" },
+      { src: "/images/cases-marca/well-cargo/acompanha-01.webp", alt: "Capa do carrossel sobre a diferença entre informar um problema e trabalhar para resolvê-lo, com contêineres vistos de cima" },
+      { src: "/images/cases-marca/well-cargo/acompanha-05.webp", alt: "Slide final com navio porta-contêineres e a frase escolha quem vai acompanhar sua operação" },
+    ],
+  },
+  {
+    nome: "Vitória Merlo",
+    cats: ["branding"],
+    tags: ["Identidade visual", "Refinamento de símbolo", "Manual de marca"],
+    desc: "Identidade de uma psicóloga clínica a partir da tulipa que ela mesma desenhou.",
+    capa: { src: "/images/cases-marca/vitoria-merlo/capa.webp", alt: "Logo de Vitória Merlo, psicóloga clínica: uma tulipa em traço contínuo azul sobre o nome escrito à mão" },
+    caso: {
+      curto: {
+        pediu: "Refinar o símbolo de tulipa que ela mesma desenhou, sem perder o traço original.",
+        fiz: "Refinei a tulipa, construí as letras V e M a partir das pétalas e entreguei as versões, a paleta e um manual de marca.",
+        resultado: "Uma marca pronta para o início dos atendimentos, em 2027, aplicada da papelaria ao Instagram.",
+      },
+      pediu: [
+        "Vitória começa a atender em 2027 e já tinha um símbolo: uma tulipa desenhada por ela.",
+        "O pedido era refinar esse desenho para ele funcionar como marca, mantendo o gesto de quem o criou.",
+      ],
+      fiz: [
+        "Refinei a tulipa em um traço contínuo e leve, para ela funcionar em tamanhos pequenos e grandes.",
+        "Construí as letras V e M do nome a partir das pétalas, para o símbolo e a assinatura conversarem.",
+        "Montei as versões horizontal e vertical, os arquivos em vetor e a paleta de cores.",
+        "Entreguei também um manual de marca, com tipografia, direção de fotografia e exemplos de aplicação.",
+      ],
+      resultado: [
+        "O desenho original da cliente preservado como o centro da identidade.",
+        "A marca pronta para a papelaria, o consultório e o Instagram antes do primeiro atendimento.",
+        "Nas palavras da cliente durante o projeto: “tô amando suas ideias e sua disposição pra me ouvir”.",
+      ],
+    },
+    imagens: [
+      { src: "/images/cases-marca/vitoria-merlo/capa.webp", alt: "Logo de Vitória Merlo, psicóloga clínica: uma tulipa em traço contínuo azul sobre o nome escrito à mão" },
+      { src: "/images/cases-marca/vitoria-merlo/essencia.webp", alt: "Página do manual em vinho com a frase presença que acolhe e as palavras escuta, cuidado e singularidade ao lado da tulipa" },
+      { src: "/images/cases-marca/vitoria-merlo/simbolo.webp", alt: "Página do manual com a tulipa em destaque e os atributos traço leve, forma orgânica e presença sutil" },
+      { src: "/images/cases-marca/vitoria-merlo/versoes.webp", alt: "Página do manual com as três composições da marca: horizontal integrada, horizontal lateral e vertical" },
+      { src: "/images/cases-marca/vitoria-merlo/paleta.webp", alt: "Paleta de cores da marca: amarelo âmbar, azul claro, vinho espresso, lilás claro e rosa" },
+      { src: "/images/cases-marca/vitoria-merlo/tipografia.webp", alt: "Página de tipografia do manual com a letra manuscrita e a frase um espaço para ser você" },
+      { src: "/images/cases-marca/vitoria-merlo/papelaria.webp", alt: "Página do manual sobre a assinatura, com cartões, envelope, papel timbrado e caderno da marca" },
+      { src: "/images/cases-marca/vitoria-merlo/aplicacoes.webp", alt: "Página do manual com a marca aplicada em papelaria, caneca, sacola e carimbo" },
+      { src: "/images/cases-marca/vitoria-merlo/digital.webp", alt: "Página do manual com o perfil do Instagram no celular e posts da marca na tela do notebook" },
+      { src: "/images/cases-marca/vitoria-merlo/mockups.webp", alt: "Página de mockups com caderno, caneca, carimbo, sacola e cartão de visita da marca" },
     ],
   },
   {

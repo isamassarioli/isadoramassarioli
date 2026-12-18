@@ -17,15 +17,6 @@ const outro: Idioma = lang === 'pt' ? 'en' : 'pt';
 const proximo = proximoCase(caso.slug);
 const noindex = !caso.publicado || (lang === 'en' && !EN_REVISADO);
 
-const secoes = [
-  { id: 'contexto', titulo: t.caso.contexto },
-  { id: 'problema', titulo: t.caso.problema },
-  { id: 'papel', titulo: t.caso.papel },
-  { id: 'processo', titulo: t.caso.processo },
-  { id: 'decisoes', titulo: t.caso.decisoes },
-  { id: 'resultado', titulo: t.caso.resultado },
-];
-const num = (id: string) => String(secoes.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 const alternativas = caso.publicado
   ? [
       { hreflang: 'pt-BR', href: rotas.pt.caso(caso.slug) },
@@ -50,9 +41,7 @@ const alternativas = caso.publicado
   <article>
     <header class="case-hero wrap">
       <a class="case-back" href={`${r.produto}#cases`}>{t.caso.voltar}</a>
-      {!caso.publicado && <p class="rascunho" role="note">{t.caso.rascunho}</p>}
-      <span class="kicker">{t.caso.kicker} · {caso.tags.join(' · ')}</span>
-      <h1 class="case-title">{c.titulo}</h1>
+      {!caso.publicado && <p class="rascunho" role="note">{t.caso.rascunho}</p>}      <h1 class="case-title">{c.titulo}</h1>
       <p class="lede-lg">{c.resumo}</p>
       <dl class="ficha">
         {c.ficha.map((f) => <div><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}
@@ -74,24 +63,24 @@ const alternativas = caso.publicado
 
     <div class="wrap">
       <section class="case-sec" aria-labelledby="sec-contexto">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('contexto')}</span><h2 id="sec-contexto">{t.caso.contexto}</h2></div>
+        <div class="sec-label"><h2 id="sec-contexto">{t.caso.contexto}</h2></div>
         <div class="sec-content">{c.contexto.map((p) => <p>{p}</p>)}</div>
       </section>
 
       <section class="case-sec" aria-labelledby="sec-problema">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('problema')}</span><h2 id="sec-problema">{t.caso.problema}</h2></div>
+        <div class="sec-label"><h2 id="sec-problema">{t.caso.problema}</h2></div>
         <div class="sec-content">{c.problema.map((p) => <p>{p}</p>)}</div>
       </section>
 
       <section class="case-sec" aria-labelledby="sec-papel">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('papel')}</span><h2 id="sec-papel">{t.caso.papel}</h2></div>
+        <div class="sec-label"><h2 id="sec-papel">{t.caso.papel}</h2></div>
         <div class="sec-content">
           <ul class="lista">{c.papel.map((p) => <li>{p}</li>)}</ul>
         </div>
       </section>
 
       <section class="case-sec" aria-labelledby="sec-processo">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('processo')}</span><h2 id="sec-processo">{t.caso.processo}</h2></div>
+        <div class="sec-label"><h2 id="sec-processo">{t.caso.processo}</h2></div>
         <div class="sec-content">
           {c.processo.intro.map((p) => <p>{p}</p>)}
           {c.pesquisa && (
@@ -116,7 +105,7 @@ const alternativas = caso.publicado
       </div>
 
       <section class="case-sec" aria-labelledby="sec-decisoes">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('decisoes')}</span><h2 id="sec-decisoes">{t.caso.decisoes}</h2></div>
+        <div class="sec-label"><h2 id="sec-decisoes">{t.caso.decisoes}</h2></div>
         <div class="sec-content">
           <ol class="decisoes">
             {c.decisoes.map((d) => (
@@ -130,7 +119,7 @@ const alternativas = caso.publicado
       </section>
 
       <section class="case-sec" aria-labelledby="sec-resultado">
-        <div class="sec-label"><span class="sec-num" aria-hidden="true">{num('resultado')}</span><h2 id="sec-resultado">{t.caso.resultado}</h2></div>
+        <div class="sec-label"><h2 id="sec-resultado">{t.caso.resultado}</h2></div>
         <div class="sec-content">
           {c.resultado.map((p) => <p>{p}</p>)}
           <p class="status-pill"><span class="sr-only">{t.caso.status}: </span>{c.status}</p>

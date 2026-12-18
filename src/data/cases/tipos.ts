@@ -9,6 +9,8 @@ export interface ImagemCase {
   legenda?: string;
   // 'largo' ocupa a largura toda da galeria; 'estreito' é para telas de celular.
   formato?: 'largo' | 'estreito';
+  // Enquadramento da imagem no card (CSS object-position). Padrão: "top center".
+  enquadramento?: string;
 }
 
 export interface Decisao {
