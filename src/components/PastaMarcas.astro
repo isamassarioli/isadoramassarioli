@@ -1,0 +1,37 @@
+---
+// Pasta de arquivo com abas: cada aba é uma área de negócio. Usa as abas do Bootstrap.
+import { areasMarcas } from '../data/marcas';
+import { projetos, slugProjeto } from '../data/projetos';
+import { lp } from '../data/lp';
+
+const link = (nome: string) => {
+  const p = projetos.find((x) => x.nome === nome && !x.cats.includes('produto'));
+  if (!p) throw new Error(`Marca sem projeto no portfólio: ${nome}`);
+  return `/portfolio#${slugProjeto(p)}`;
+};
+---
+<div class="ps">
+  <p class="ps-i">{lp.prova.convite}</p>
+  <div class="ps-ts" role="tablist" aria-label="Marcas por área">
+    {areasMarcas.map((a, i) => (
+      <button class:list={['ps-t', { active: i === 0 }]} id={`ps-t-${a.id}`} type="button" role="tab" data-bs-toggle="tab" data-bs-target={`#ps-${a.id}`} aria-controls={`ps-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{a.titulo}</button>
+    ))}
+  </div>
+  <div class="ps-b tab-content">
+    {areasMarcas.map((a, i) => (
+      <div class:list={['tab-pane', 'fade', { show: i === 0, active: i === 0 }]} id={`ps-${a.id}`} role="tabpanel" aria-labelledby={`ps-t-${a.id}`}>
+        <ul class={`ps-l n${a.marcas.length}`}>
+          {a.marcas.map((m, k) => (
+            <li style={`--k:${k}`}>
+              {k === 0 && <img class="ps-c" src={a.clipe} alt="" width={a.larg} height={a.alt} loading="lazy">}
+              <a href={link(m.projeto ?? m.nome)}>
+                <img class="ps-f" src={m.img} alt="" width="480" height="600" loading="lazy">
+                <b>{m.nome}</b><span>{m.ramo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>

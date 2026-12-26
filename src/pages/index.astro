@@ -2,9 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Faixa from '../components/Faixa.astro';
 import Estrela from '../components/Estrela.astro';
 import '../styles/lp.css';
+import '../styles/papelaria.css';
+import '../styles/faq.css';
+import '../styles/pasta.css';
+import PastaMarcas from '../components/PastaMarcas.astro';
+import txtMarcas from '../assets/baloes/marcas-atendidas.svg?raw';
+import txtAntes from '../assets/baloes/antes-do-visual.svg?raw';
+import txtRodape from '../assets/baloes/estrategia-e-marca.svg?raw';
+import txtConta from '../assets/baloes/me-conta-do-projeto.svg?raw';
+import txtPerguntas from '../assets/baloes/comeca-com-perguntas.svg?raw';
 import { contato } from '../data/site';
 import { lp } from '../data/lp';
 import { projetos, rotuloCategoria, slugProjeto } from '../data/projetos';
@@ -12,6 +20,12 @@ import { projetos, rotuloCategoria, slugProjeto } from '../data/projetos';
 const destaques = lp.cases.destaques
   .map((d) => projetos.find((p) => p.nome === d.nome && p.cats[0] === d.cat))
   .filter((p): p is NonNullable<typeof p> => Boolean(p?.caso));
+// destaca o fim do título, como nos cards
+const dest = (t: string, d: string) => t.replace(d, `<b>${d}</b>`);
+const est = (c: string) => `<svg class="pst ${c}" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0Q57 43 100 50Q57 57 50 100Q43 57 0 50Q43 43 50 0Z"/></svg>`;
+let casoI = 0;
+const CL = [["azul", "width:74px;top:-69px"], ["lilas", "width:74px;top:-68px"], ["fichario", "width:84px;top:-46px"], ["bolinhas", "width:76px;top:-68px"]];
+const CR = [["dourado", "width:92px;top:-54px"], ["coracao", "width:74px;top:-32px"], ["preto", "width:88px;top:-55px"], ["vermelho", "width:72px;top:-69px"], ["alfinete", "width:58px;top:-36px"]];
 const temDepoimentos = lp.depoimentos.itens.length > 0;
 ---
 <Base title={lp.meta.titulo} description={lp.meta.descricao} bodyClass="tema-marca">
@@ -36,25 +50,25 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
     <div class="lp-hero-texto">
       <div>
         <h1 class="lp-h1" id="hero-titulo">
-          {lp.hero.tituloAntes}<em class="sublinhado">{lp.hero.tituloDestaque}<svg class="sublinhado-traco" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 14 C 60 4, 120 4, 170 10 S 260 16, 297 6" pathLength="1" /></svg></em>{lp.hero.tituloDepois}
+          {lp.hero.tituloAntes}<b>{lp.hero.tituloDestaque}{lp.hero.tituloDepois}</b>
         </h1>
         <p class="lp-lead">{lp.hero.apoio}</p>
-        <p class="lp-obj">{lp.hero.objecao}</p>
+        
         <div class="lp-cta-row">
           <a class="btn btn-primary btn-lg" href="#briefing">{lp.hero.cta}</a>
           <a class="btn btn-ghost btn-lg" href="#cases">{lp.hero.cta2}</a>
         </div>
       </div>
     </div>
-    <div class="lp-selo"><strong>{lp.hero.selo.numero}</strong><span>{lp.hero.selo.rotulo}</span></div>
+    <div class="ptag selo"><img class="clp" src="/images/papelaria/c-rosa.webp" alt="" style="width:78px;top:-61px;"><Fragment set:html={txtMarcas} /><span class="sr-only">{lp.hero.selo.numero} {lp.hero.selo.rotulo}</span></div>
+    <div class="ptag obj"><Fragment set:html={est('a')+est('z')+txtAntes} /><span class="sr-only">{lp.hero.objecao}</span></div>
   </section>
 
-  <Faixa />
 
   <!-- 2. DOR: perguntas em letreiro contínuo -->
   <section class="lp-sec lp-dor" aria-labelledby="dor-titulo" data-reveal>
     <div class="lp-wrap">
-      <h2 class="lp-h2" id="dor-titulo">{lp.dor.titulo}</h2>
+      <h2 class="lp-h2" id="dor-titulo" set:html={dest(lp.dor.titulo, "ainda não mostra isso.")} />
     </div>
     <div class="letreiro" id="letreiro">
       <button type="button" class="letreiro-pausa" aria-pressed="false" data-rotulo-pausar="Pausar o letreiro" data-rotulo-tocar="Retomar o letreiro">Pausar o letreiro</button>
@@ -79,14 +93,14 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   <section class="lp-sec lp-dark" id="estrategia" aria-labelledby="estrategia-titulo" data-reveal>
     <div class="lp-wrap lp-estrategia-grid">
       <div>
-        <h2 class="lp-h2" id="estrategia-titulo">{lp.estrategia.titulo}</h2>
+        <h2 class="lp-h2" id="estrategia-titulo" set:html={dest(lp.estrategia.titulo, "É o que tá por trás dele.")} />
         <div class="lp-estrategia-texto">
           {lp.estrategia.texto.map((t, i) => <p class:list={{ 'lp-frase': i === lp.estrategia.texto.length - 1 }}>{t}</p>)}
         </div>
       </div>
       <figure class="laudo">
         <div class="laudo-papel">
-          <span class="laudo-fita" aria-hidden="true"></span>
+          <img class="clp" src="/images/papelaria/prata.webp" alt="">
           <header class="laudo-topo">
             <img src="/images/marca/simbolo.svg" alt="" width="22" height="39" aria-hidden="true">
             <div>
@@ -112,34 +126,22 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   <!-- 4. PROVA -->
   <section class="lp-sec" id="resultados" aria-labelledby="prova-titulo" data-reveal>
     <div class="lp-wrap">
-      <h2 class="lp-h2 lp-head" id="prova-titulo">{lp.prova.titulo}</h2>
+      <h2 class="lp-h2 lp-head" id="prova-titulo" set:html={dest(lp.prova.titulo, "por aqui")} />
       <ul class="lp-resultados">
         {lp.prova.resultados.map((r) => (
-          <li class="lp-resultado"><strong><mark>{r.numero}</mark></strong><span>{r.rotulo}</span><em>{r.cliente}</em></li>
+          <li class="lp-resultado"><Fragment set:html={est("a")+est("z")} /><strong><mark>{r.numero}</mark></strong><span>{r.rotulo}</span><em>{r.cliente}</em></li>
         ))}
       </ul>
-      <div class="lp-carrossel">
-        <div class="lp-marcas-janela">
-          <div class="lp-marcas-trilho">
-            {[false, true].map(copia => (
-              <ul class="lp-marcas" aria-label={copia ? undefined : 'Marcas atendidas'} aria-hidden={copia ? 'true' : undefined}>
-                {lp.prova.marcas.map(m => <li class="lp-marca">{m}</li>)}
-              </ul>
-            ))}
-          </div>
-        </div>
-        <label class="lp-marcas-pausa"><input type="checkbox" /> Pausar movimento</label>
-      </div>
+      <PastaMarcas />
     </div>
   </section>
 
-  <Faixa fina />
 
   <!-- 5. CASES EM 3 ATOS -->
   <section class="lp-sec lp-mist" id="cases" aria-labelledby="cases-titulo" data-reveal>
     <div class="lp-wrap">
       <div class="lp-head">
-        <h2 class="lp-h2 lp-wide" id="cases-titulo">{lp.cases.titulo}</h2>
+        <h2 class="lp-h2 lp-wide" id="cases-titulo" set:html={dest(lp.cases.titulo, "o resultado")} />
       </div>
       <ol class="lp-cases">
         {destaques.map((p) => {
@@ -148,7 +150,7 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
           return (
             <li class="lp-case">
               <a class="lp-case-img" href={`/portfolio#${slugProjeto(p)}`} tabindex="-1" aria-hidden="true">
-                <img src={capa.src} alt={capa.alt} loading="lazy">
+                <img class="clp" src={`/images/papelaria/c-${CL[casoI++ % 4][0]}.webp`} style={CL[(casoI - 1) % 4][1]} alt=""><img class="capa" src={capa.src} alt={capa.alt} loading="lazy">
               </a>
               <div class="lp-case-body">
                 <h3 class="lp-case-title">{p.nome}</h3>
@@ -172,7 +174,7 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   <section class="lp-sec lp-dark lp-metodo" id="metodo" aria-labelledby="metodo-titulo">
     <div class="metodo-palco">
       <div class="lp-wrap metodo-cabeca">
-        <h2 class="lp-h2" id="metodo-titulo">{lp.metodo.titulo}</h2>
+        <h2 class="lp-h2" id="metodo-titulo" set:html={dest(lp.metodo.titulo, "acontece")} />
         <p class="lp-lead">{lp.metodo.texto}</p>
       </div>
       <div class="metodo-trilho-wrap">
@@ -198,13 +200,13 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   <section class="lp-sec" id="servicos" aria-labelledby="servicos-titulo" data-reveal>
     <div class="lp-wrap">
       <div class="lp-head">
-        <h2 class="lp-h2" id="servicos-titulo">{lp.servicos.titulo}</h2>
+        <h2 class="lp-h2" id="servicos-titulo" set:html={dest(lp.servicos.titulo, "Serviços")} />
       </div>
       <ul class="lp-servicos">
         {lp.servicos.itens.map((s) => (
           <li class:list={{ 'svc-destaque': s.destaque }}>
             <a class="lp-svc" href={s.href}>
-              {s.destaque && <Estrela class="svc-estrela" />}
+              <Fragment set:html={est('a')+est('z')} />
               <h3>{s.titulo}</h3>
               <p class="ganho">{s.ganho}</p>
               <p class="desc">{s.texto}</p>
@@ -240,10 +242,10 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
     <div class="lp-wrap lp-sobre-grid">
       <div class="lp-sobre-foto">
         <img src="/images/fotos/ensaio-2-sobre.webp" alt={lp.sobre.fotoAlt} width="720" height="900" loading="lazy">
-        <Estrela class="lp-brilho b3" />
+        <img class="clp" src="/images/papelaria/estrelac.webp" alt="">
       </div>
       <div>
-        <h2 class="lp-h2" id="sobre-titulo">{lp.sobre.titulo}</h2>
+        <h2 class="lp-h2" id="sobre-titulo" set:html={dest(lp.sobre.titulo, "do que você entrega.")} />
         {lp.sobre.textos.map((t, i) => <p class:list={{ 'lp-frase': i === lp.sobre.textos.length - 1 }}>{t}</p>)}
         <div class="lp-cta-row">
           <a class="btn btn-primary btn-lg" href="#briefing">{lp.sobre.cta}</a>
@@ -253,33 +255,37 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   </section>
 
   <!-- 10. DÚVIDAS -->
-  <section class="lp-sec lp-mist" id="duvidas" aria-labelledby="faq-titulo" data-reveal>
-    <div class="lp-wrap">
-      <div class="lp-head lp-center">
-        <h2 class="lp-h2" id="faq-titulo">{lp.faq.titulo}</h2>
-      </div>
-      <div class="lp-faq">
-        {lp.faq.itens.map((f) => (
-          <details>
-            <summary>{f.p}</summary>
-            <div class="resp">
-              <p style="margin:0">{f.r}</p>
-              {f.link && <p style="margin:12px 0 0"><a href={f.link.href}>{f.link.rotulo} →</a></p>}
-            </div>
-          </details>
+  <section class="fq" id="duvidas" aria-labelledby="faq-titulo">
+    <div class="fq-in"><div class="fq-cad"><img src="/images/papelaria/caderno.webp" alt="" loading="lazy"><div class="fq-txt">
+      <h2 class="lp-h2" id="faq-titulo">Perguntas <br><b>frequentes</b></h2>
+      <div class="fq-l" role="tablist" aria-orientation="vertical" aria-labelledby="faq-titulo">
+        {lp.faq.itens.map((f, i) => (
+          <button class={i === 0 ? 'active' : ''} id={`q${i}`} type="button" role="tab" data-bs-toggle="tab" data-bs-target={`#r${i}`} aria-controls={`r${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}><span>{f.p}<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C40 1 75 9 112 5S170 3 198 6" /></svg></span></button>
         ))}
-      </div>
-    </div>
+      </div></div></div>
+      <div class="fq-r tab-content">
+        {lp.faq.itens.map((f, i) => (
+          <div class={`tab-pane fade${i === 0 ? ' show active' : ''}`} id={`r${i}`} role="tabpanel" aria-labelledby={`q${i}`} tabindex="0"><div class="fq-p"><img class="clp" src={`/images/papelaria/c-${CR[i % 5][0]}.webp`} style={CR[i % 5][1]} alt=""><Fragment set:html={est('a') + est('z')} /><h3>{f.p}</h3><p>{f.r}</p></div></div>
+        ))}
+      </div></div>
   </section>
+  <noscript><style is:inline>[data-reveal]{opacity:1!important;transform:none!important}.tab-pane{display:block!important;margin-bottom:60px}.fade{opacity:1!important}</style></noscript>
+  <script is:inline src="/js/bootstrap.bundle.min.js"></script>
+  <script is:inline>const rr=document.querySelector('.fq-r');
+document.querySelectorAll('.fq-l button').forEach((b,i)=>b.addEventListener('show.bs.tab',()=>rr.style.setProperty('--i',i)));
+document.querySelectorAll('.fq-l button').forEach(b=>b.addEventListener('shown.bs.tab',()=>{if(innerWidth<=900)rr.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));</script>
+
 
   <!-- 11. FECHAMENTO -->
   <section class="lp-sec lp-final" id="contato" aria-labelledby="contato-titulo" data-reveal>
-    <div class="lp-blob lp-blob-rosa" aria-hidden="true"></div>
-    <div class="lp-blob lp-blob-ameixa" aria-hidden="true"></div>
-    <h2 class="lp-h2" id="contato-titulo">{lp.final.titulo}</h2>
+    <div class="lp-wrap final-grid"><div>
+    <h2 class="lp-h2" id="contato-titulo" set:html={dest(lp.final.titulo, 'juntos?')} />
     <p>{lp.final.texto}</p>
-    <a class="btn btn-primary btn-lg" href="#briefing">{lp.final.cta}</a>
-    <p class="lp-email">Ou escreva para <a href={contato.emailHref}>{contato.email}</a></p>
+    <a class="btn btn-claro btn-lg" href="#briefing">{lp.final.cta}</a>
+    <p class="lp-email">Ou escreva para <a href={contato.emailHref}>{contato.email}</a></p></div>
+    <div class="eu corpo"><img src="/images/fotos/isadora-corpo.webp" alt="Isadora Massarioli sorrindo, com a mão na cintura" width="913" height="1108" loading="lazy">
+      <div class="ptag bl b1"><Fragment set:html={est('a') + est('z') + txtConta} /><span class="sr-only">Me conta do seu projeto.</span></div>
+      <div class="ptag bl b2"><Fragment set:html={est('a') + est('z') + txtPerguntas} /><span class="sr-only">Todo projeto começa com perguntas.</span></div></div></div>
   </section>
   <section id="briefing" aria-label="Briefing inicial" style="scroll-margin-top:5rem;background:#fffefa">
     <iframe id="brief-frame" title="Briefing inicial da agência" src="https://massarioli-agencia.vercel.app/briefing" loading="lazy" style="width:100%;height:1250px;border:0;display:block"></iframe>
@@ -287,7 +293,7 @@ const temDepoimentos = lp.depoimentos.itens.length > 0;
   </section>
 </main>
 
-<Faixa fina />
+<div class="rodape"><Fragment set:html={txtRodape} /><hr><img src="/images/papelaria/logoy.webp" alt="" width="560" height="85"></div>
 <Footer marca links={[{ href: '/portfolio', rotulo: 'Portfólio' }, { href: '/bio', rotulo: 'Links' }]} />
 
 <script>

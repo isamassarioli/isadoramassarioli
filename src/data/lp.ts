@@ -56,8 +56,8 @@ export const lp = {
 
   prova: {
     titulo: 'Marcas que já passaram por aqui',
-    // Nomes tirados dos projetos do portfólio, sem repetir.
-    marcas: Array.from(new Set(projetos.filter((p) => !p.cats.includes('produto')).map((p) => p.nome))),
+    // As marcas da pasta ficam em src/data/marcas.ts.
+    convite: 'Abre a aba do negócio mais parecido com o seu.',
     // Só resultados reais, informados pelos clientes.
     resultados: [
       { numero: '+50%', rotulo: 'em leads', cliente: 'SOS Energia Solar' },

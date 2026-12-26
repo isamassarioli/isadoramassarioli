@@ -1,0 +1,29 @@
+/* Pasta de marcas com abas */
+.ps{margin-top:clamp(20px,3vw,40px)}.ps-i{font-size:1.25rem;line-height:1.35;margin:0 0 26px;color:var(--ameixa)}
+.ps-ts{display:flex;gap:6px;padding:0 26px;position:relative;align-items:flex-end}
+.ps-t{appearance:none;border:0;cursor:pointer;font:italic 400 clamp(1.15rem,1.75vw,1.5rem)/1 Inria Serif,serif;letter-spacing:-.03em;padding:17px 24px 30px;margin-bottom:-14px;border-radius:18px 18px 0 0;background:var(--ameixa);color:#fff;transition:translate .25s cubic-bezier(.2,.8,.2,1),background-color .2s;white-space:nowrap}
+.ps-t:nth-child(2){background:var(--amarelo);color:var(--ameixa)}.ps-t:nth-child(3){background:#12b0dd;color:var(--ameixa)}.ps-t:nth-child(4){background:#e6dfd0;color:var(--ameixa)}
+.ps-t:not(.active):hover{translate:0 -6px}.ps-t.active{background:#cf1457;color:#fff;font-weight:700;padding:22px 28px 34px;z-index:2;position:relative}
+.ps-t:focus-visible{outline:3px solid var(--ameixa);outline-offset:3px;z-index:3}
+.ps-b{position:relative;z-index:1;border-radius:26px;background:var(--grao) 0 0/300px,linear-gradient(170deg,#cf1457,#b90d4f) #cf1457;padding:54px 34px 44px;box-shadow:0 26px 44px -26px #330c2f8c}
+.ps-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 30px}
+.ps-l li{width:calc((100% - 90px)/4);position:relative;color:#fff;rotate:var(--r,-1.6deg);transition:rotate .3s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.ps-l.n5{gap:40px 22px}.ps-l.n5 li{width:calc((100% - 88px)/5)}.ps-l.n6,.ps-l.n7{gap:34px 48px;max-width:980px;margin-inline:auto}.ps-l.n6 li,.ps-l.n7 li{width:196px}.ps-l.n6{max-width:760px}
+.ps-l li:nth-child(2n){--r:1.4deg;margin-top:18px}.ps-l li:nth-child(3n){--r:-.7deg}
+.ps-f{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:7px solid ivory;border-radius:14px;box-shadow:0 14px 24px -8px #1a051899}
+.ps-c{position:absolute;z-index:2;width:62px;height:auto;top:-34px;left:50%;translate:-50% 0;filter:drop-shadow(0 5px 5px #1a051866)}
+.ps-l b{display:block;font:italic 700 1.45rem/1 Inria Serif,serif;letter-spacing:-.03em;margin:15px 4px 4px}.ps-l span{display:block;font-size:1rem;line-height:1.2;margin:0 4px}
+@media(hover:hover){.ps-l li:hover{rotate:0deg;translate:0 -6px}}
+@media(prefers-reduced-motion:no-preference){.ps .tab-pane.active li{animation:ps-s .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*55ms)}}
+@keyframes ps-s{from{opacity:0;transform:translateY(70px) rotate(5deg)}}
+@media(max-width:800px){.ps-ts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:8px;margin-bottom:14px}.ps-t,.ps-t.active{margin:0;padding:14px 4px;border-radius:14px;font-size:1.06rem;min-height:48px}
+.ps-b{margin-inline:calc(var(--gutter)*-1);border-radius:0;padding:48px 0 30px}.ps-l{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:20px;padding:38px var(--gutter) 16px;margin-top:-38px;scrollbar-color:#ffffff99 transparent}
+.ps-l,.ps-l.n5,.ps-l.n6,.ps-l.n7{gap:20px;max-width:none}.ps-l li,.ps-l.n5 li,.ps-l.n6 li,.ps-l.n7 li{flex:0 0 62vw;width:62vw;max-width:250px;scroll-snap-align:center}}
+.ps-l a{display:block;color:inherit;text-decoration:none}.ps-l a:focus-visible{outline:3px solid var(--amarelo);outline-offset:6px;border-radius:14px}.ps-l a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* Fechamento com foto de corpo */
+.lp-sec.lp-final{padding-bottom:0;background:repeating-conic-gradient(from 8deg at 74% 62%,#fffff014 0 11deg,#fffff000 11deg 24deg),radial-gradient(at 34% 55%,#ae0950 0,#cf1457 52%,#d62c66 100%)}
+.final-grid{align-items:end}.final-grid>div:first-child{align-self:center;padding-bottom:clamp(56px,7vw,90px)}
+.eu.corpo{max-width:540px;width:100%;margin:0 auto;padding:0}.eu.corpo>img{rotate:none;filter:drop-shadow(0 12px 22px #330c2f59)}
+.bl{border:3px solid;padding:16px 18px 9px}.b1{width:41%;left:-7%;top:41%;rotate:-3deg;color:#c8143f}.b2{width:45%;left:45%;top:51%;rotate:2.5deg}
+.b1 .pst{color:var(--rosa)}
+@media(max-width:800px){.lp-final .final-grid{padding-bottom:0}.lp-sec.lp-final{background:repeating-conic-gradient(from 8deg at 50% 74%,#fffff014 0 11deg,#fffff000 11deg 24deg),radial-gradient(at 34% 55%,#ae0950 0,#cf1457 52%,#d62c66 100%)}.final-grid{gap:0}.final-grid>div:first-child{padding-bottom:28px}.b1{left:0;width:43%}.b2{left:49%;width:50%}.bl .pst{width:30px;height:30px}.bl{padding:12px 13px 6px;border-radius:15px}}

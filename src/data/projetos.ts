@@ -290,7 +290,7 @@ export const projetos: Projeto[] = [
     nome: "Saiph Team",
     cats: ["branding"],
     tags: ["Branding"],
-    desc: "Identidade inspirada em constelações, aplicada em capa de vinil conceitual, wallpaper de desktop e mockups de estúdio.",
+    desc: "Identidade de startup inspirada em constelações, aplicada em capa de vinil conceitual, wallpaper de desktop e mockups de estúdio.",
     imagens: [
       { src: "/images/cropped/08-1.png", alt: "Arte da Saiph Team com símbolo circular em azul e laranja sobre fundo escuro" },
       { src: "/images/cropped/08-2.png", alt: "Notebook exibindo wallpaper com o logo da Saiph Team" },
@@ -339,7 +339,7 @@ export const projetos: Projeto[] = [
     nome: "Tia Leninha",
     cats: ["branding"],
     tags: ["Branding"],
-    desc: "Marca floral para negócio local, do carimbo personalizado ao luminoso de fachada.",
+    desc: "Marca floral para uma professora de reforço, do carimbo personalizado ao luminoso de fachada.",
     imagens: [
       { src: "/images/cropped/12-1.png", alt: "Luminoso de fachada preto com o símbolo floral da Tia Leninha em branco" },
       { src: "/images/cropped/12-2.png", alt: "Logo da Tia Leninha com folhas coloridas em lilás, rosa e amarelo" },
@@ -351,13 +351,27 @@ export const projetos: Projeto[] = [
     nome: "DJ Consultoria em Gestão Pública",
     cats: ["branding"],
     tags: ["Rebranding"],
-    desc: "Rebranding corporativo com monograma DJ, aplicado em post de Instagram e mockups de celular.",
+    desc: "Rebranding corporativo com monograma DJ, da fachada do escritório ao cartão, ao carimbo e ao Instagram.",
     imagens: [
+      { src: "/images/cases-marca/dj-consultoria/capa.webp", alt: "Fachada da DJ Consultoria em Gestão Pública com o logo em relevo, prata e azul" },
+      { src: "/images/cases-marca/dj-consultoria/caixa-caneca.webp", alt: "Caixa e caneca brancas com o logo da DJ Consultoria" },
+      { src: "/images/cases-marca/dj-consultoria/carimbo-cartao.webp", alt: "Carimbo de madeira e cartão de visita da DJ Consultoria" },
+      { src: "/images/cases-marca/dj-consultoria/notebook.webp", alt: "Notebook sobre a mesa com o logo da DJ Consultoria na tela" },
       { src: "/images/cropped/14-1.png", alt: "Logo da DJ Consultoria em Gestão Pública: monograma DJ em prata e azul com seta, sobre fundo preto" },
       { src: "/images/cropped/14-2.png", alt: "Letra J em azul com seta, ícone reduzido da DJ Consultoria, sobre fundo preto" },
       { src: "/images/cropped/14-3.png", alt: "Símbolo J com seta em azul degradê sobre fundo preto" },
       { src: "/images/cropped/14-4.png", alt: "Logo horizontal da DJ Consultoria em Gestão Pública sobre fundo preto" },
       { src: "/images/cropped/14-5.png", alt: "Mockup de story e de post de Instagram com o logo da DJ Consultoria sobre fotos de reunião de negócios" }
+    ]
+  },
+  {
+    nome: "Dantas & Benevides",
+    cats: ["branding"],
+    tags: ["Branding", "Manual de marca"],
+    desc: "Identidade para escritório de advocacia, com monograma em dourado aplicado em cartão, carimbo e tela.",
+    imagens: [
+      { src: "/images/cases-marca/dantas-benevides/carimbo-cartao.webp", alt: "Carimbo de madeira e cartão preto com o logo da Dantas & Benevides" },
+      { src: "/images/cases-marca/dantas-benevides/notebook.webp", alt: "Notebook sobre a mesa com o logo da Dantas & Benevides na tela" },
     ]
   },
   {
