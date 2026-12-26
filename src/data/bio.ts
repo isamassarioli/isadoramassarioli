@@ -6,9 +6,6 @@ export const bio = {
     titulo: 'Isadora Massarioli · Links',
     descricao: 'Transformo negócios de alto valor em marcas que o cliente certo deseja. Cases, serviços e contato de Isadora Massarioli.',
   },
-  apresentacao: 'estratégia, branding e social media',
-  // Mesma frase da identidade no Figma. A parte destacada fica em itálico.
-  frase: { antes: 'transformo negócios de alto valor em marcas que o cliente certo ', destaque: 'deseja' },
 
   // Botão em destaque, primeiro da página. Usa um número de WhatsApp próprio, só para a análise.
   analise: {

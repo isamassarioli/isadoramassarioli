@@ -1,70 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import Estrela from '../components/Estrela.astro';
-import Faixa from '../components/Faixa.astro';
 import '../styles/lp.css';
+import '../styles/papelaria.css';
 import '../styles/bio.css';
 import { bio } from '../data/bio';
 
-const temGuia = bio.guia.href.trim() !== '';
 const novaAba = ' (abre em nova aba)';
+const est = (c: string) => `<svg class="pst ${c}" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0Q57 43 100 50Q57 57 50 100Q43 57 0 50Q43 43 50 0Z"/></svg>`;
+const seta = '<svg class="bio-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
 ---
 <Base title={bio.meta.titulo} description={bio.meta.descricao} bodyClass="tema-marca bio-pagina">
-<Faixa fina />
 <main id="conteudo" tabindex="-1" class="bio">
-  <div class="lp-blob lp-blob-rosa" aria-hidden="true"></div>
-  <div class="lp-blob lp-blob-ameixa" aria-hidden="true"></div>
-
   <div class="bio-capa">
-    <img src="/images/fotos/ensaio-1.webp" alt="Isadora Massarioli com lenço estampado e uma orquídea no cabelo, olhando por cima do ombro no meio da mata" width="1333" height="2000" fetchpriority="high">
-    <Estrela class="bio-brilho" />
+    <img src="/images/fotos/bio-escuta.webp" alt="Isadora Massarioli de lenço e orquídea no cabelo, com a mão perto da orelha, como quem escuta" width="1280" height="854" fetchpriority="high">
   </div>
-
-  <header class="bio-topo">
-    <h1><img src="/images/marca/logo-horizontal.png" alt="Isadora Massarioli" width="320" height="48"></h1>
-    <p class="bio-apresenta">{bio.apresentacao}</p>
-    <p class="bio-frase">{bio.frase.antes}<em>{bio.frase.destaque}</em></p>
-  </header>
-
-  <nav class="bio-links" aria-label="Links principais">
-    <a class="bio-link principal" href={bio.analise.href} target="_blank" rel="noopener noreferrer">
-      <span>
-        <span class="bio-link-titulo">{bio.analise.titulo}</span>
-        <span class="bio-link-sub">{bio.analise.sub}</span>
-      </span>
+  <div class="bio-col">
+    <h1><img class="bio-logo" src="/images/papelaria/logoy.webp" alt="Isadora Massarioli" width="560" height="85"></h1>
+    <a class="bio-analise" href={bio.analise.href} target="_blank" rel="noopener noreferrer">
+      <Fragment set:html={est('a') + est('z')} />
+      <b>{bio.analise.titulo}</b>
       <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="sr-only">{novaAba}</span>
     </a>
-
-    <h2 class="bio-secao"><Estrela />Seja meu cliente em…</h2>
-    <ul class="bio-lista">
-      {bio.servicos.map(servico => (
-        <li><a class:list={['bio-link', { principal: servico.destaque }]} href={servico.href}>
-          <span><span class="bio-link-titulo">{servico.titulo}</span><span class="bio-link-sub">{servico.sub}</span></span>
-          <span class="bio-seta" aria-hidden="true">→</span>
-        </a></li>
+    <nav aria-labelledby="bio-servicos">
+      <h2 id="bio-servicos">Seja meu <b>cliente em…</b></h2>
+      <ul class="bio-links">
+        {bio.servicos.map((s) => (
+          <li><a class="bio-papel" href={s.href}><b>{s.titulo}</b><Fragment set:html={seta} /></a></li>
+        ))}
+      </ul>
+    </nav>
+    <ul class="bio-redes" aria-label="Redes sociais">
+      {bio.redes.map((r) => (
+        <li><a href={r.href} target="_blank" rel="noopener noreferrer">{r.rotulo}<span class="sr-only">{novaAba}</span></a></li>
       ))}
     </ul>
-
-    {temGuia && (
-      <a class="bio-link guia" href={bio.guia.href} target="_blank" rel="noopener noreferrer">
-        <span class="bio-selo">{bio.guia.selo}</span>
-        <span class="bio-link-titulo">{bio.guia.titulo}</span>
-        <span class="bio-link-sub">{bio.guia.sub}</span>
-        <span class="bio-cta">{bio.guia.cta} →<span class="sr-only">{novaAba}</span></span>
-      </a>
-    )}
-
-  </nav>
-
-  <ul class="bio-redes" aria-label="Redes sociais">
-    {bio.redes.map((r) => (
-      <li><a href={r.href} target="_blank" rel="noopener noreferrer">{r.rotulo}<span class="sr-only">{novaAba}</span></a></li>
-    ))}
-  </ul>
-
-  <footer class="bio-rodape">
-    <img src="/images/marca/simbolo.svg" alt="" width="22" height="39" aria-hidden="true">
-    <p>© {new Date().getFullYear()} Isadora Massarioli</p>
-  </footer>
+  </div>
 </main>
 </Base>
