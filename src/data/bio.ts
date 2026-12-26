@@ -1,5 +1,5 @@
 // Página de links (/bio), a que vai na bio do Instagram.
-import { contato } from './site';
+import { contato, whatsapp } from './site';
 
 export const bio = {
   meta: {
@@ -7,11 +7,18 @@ export const bio = {
     descricao: 'Transformo negócios de alto valor em marcas que o cliente certo deseja. Cases, serviços e contato de Isadora Massarioli.',
   },
 
-  // Botão em destaque, primeiro da página. Usa um número de WhatsApp próprio, só para a análise.
-  analise: {
-    titulo: 'Peça sua análise de perfil gratuita',
-    sub: 'Me manda seu @ no WhatsApp',
-    href: 'https://wa.me/5527988531270?text=' + encodeURIComponent('Oi, Isadora! Vim pelo Instagram e quero a análise gratuita do meu perfil. Meu @ é '),
+  frase: 'Seu negócio é bom, mas a marca ainda não mostra isso.',
+
+  // Botão em destaque, primeiro da página: leva ao briefing.
+  orcamento: { titulo: 'Quero um orçamento', href: '/#briefing' },
+
+  cases: { titulo: 'Ver cases e resultados', href: '/#cases' },
+
+  // Link discreto no rodapé, para quem ainda não quer preencher o briefing.
+  duvida: {
+    texto: 'Ainda em dúvida?',
+    link: 'Me chama no WhatsApp',
+    href: whatsapp('Oi, Isadora! Vim pelo Instagram e quero tirar uma dúvida sobre a minha marca.'),
   },
 
   servicos: [

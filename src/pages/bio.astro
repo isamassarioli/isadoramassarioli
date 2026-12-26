@@ -16,11 +16,13 @@ const seta = '<svg class="bio-seta" viewBox="0 0 24 24" fill="none" stroke="curr
   </div>
   <div class="bio-col">
     <h1><img class="bio-logo" src="/images/papelaria/logoy.webp" alt="Isadora Massarioli" width="560" height="85"></h1>
-    <a class="bio-analise" href={bio.analise.href} target="_blank" rel="noopener noreferrer">
+    <p class="bio-frase">{bio.frase}</p>
+    <a class="bio-destaque" href={bio.orcamento.href}>
       <Fragment set:html={est('a') + est('z')} />
-      <b>{bio.analise.titulo}</b>
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="sr-only">{novaAba}</span>
+      <b>{bio.orcamento.titulo}</b>
+      <Fragment set:html={seta} />
     </a>
+    <a class="bio-cases" href={bio.cases.href}><b>{bio.cases.titulo}</b><Fragment set:html={seta} /></a>
     <nav aria-labelledby="bio-servicos">
       <h2 id="bio-servicos">Seja meu <b>cliente em…</b></h2>
       <ul class="bio-links">
@@ -29,6 +31,7 @@ const seta = '<svg class="bio-seta" viewBox="0 0 24 24" fill="none" stroke="curr
         ))}
       </ul>
     </nav>
+    <p class="bio-duvida">{bio.duvida.texto} <a href={bio.duvida.href} target="_blank" rel="noopener noreferrer">{bio.duvida.link}<span class="sr-only">{novaAba}</span></a></p>
     <ul class="bio-redes" aria-label="Redes sociais">
       {bio.redes.map((r) => (
         <li><a href={r.href} target="_blank" rel="noopener noreferrer">{r.rotulo}<span class="sr-only">{novaAba}</span></a></li>
